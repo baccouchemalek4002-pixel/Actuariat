@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction à l'Actuariat — Fil Conducteur & Simulateurs</title>
+    <!-- Tailwind CSS -->
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom scrollbar for horizontal chapter strip on small screens */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .math-formula {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            letter-spacing: 0.01em;
+        }
+        input[type="range"] {
+            accent-color: #0d9488;
+        }
+    </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;overflow-x:auto}.card h2{font-weight:700;margin-bottom:.75rem}.card label{display:block;font-size:.85rem;margin:.4rem 0}.card input[type=range]{width:100%}.out{background:#f0fdfa;padding:.75rem;border-radius:8px;margin:.75rem 0}#fm td,#fm th{border:1px solid #e2e8f0;padding:.4rem;font-size:.85rem}</style><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem}.mb-1,.my-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-56{height:14rem}.h-64{height:16rem}.h-72{height:18rem}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-3{width:.75rem}.w-36{width:9rem}.w-40{width:10rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200\/60{border-color:hsla(48,97%,77%,.6)}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255/var(--tw-border-opacity,1))}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-200\/70{border-color:rgba(254,205,211,.7)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-teal-100{--tw-border-opacity:1;border-color:rgb(204 251 241/var(--tw-border-opacity,1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228/var(--tw-border-opacity,1))}.border-teal-200\/70{border-color:rgba(153,246,228,.7)}.border-teal-400\/30{border-color:rgba(45,212,191,.3)}.border-teal-500\/30{border-color:rgba(20,184,166,.3)}.border-teal-600{--tw-border-opacity:1;border-color:rgb(13 148 136/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/80{background-color:rgba(255,251,235,.8)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/80{background-color:rgba(238,242,255,.8)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/60{background-color:rgba(255,241,242,.6)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800\/80{background-color:rgba(30,41,59,.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.bg-teal-400{--tw-bg-opacity:1;background-color:rgb(45 212 191/var(--tw-bg-opacity,1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.bg-teal-50\/60{background-color:rgba(240,253,250,.6)}.bg-teal-50\/70{background-color:rgba(240,253,250,.7)}.bg-teal-50\/80{background-color:rgba(240,253,250,.8)}.bg-teal-500\/15{background-color:rgba(20,184,166,.15)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-4{padding-bottom:1rem}.pl-4{padding-left:1rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-teal-200{--tw-text-opacity:1;color:rgb(153 246 228/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191/var(--tw-text-opacity,1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89/var(--tw-text-opacity,1))}.text-teal-900{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.overline{text-decoration-line:overline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-200{--tw-ring-opacity:1;--tw-ring-color:rgb(253 230 138/var(--tw-ring-opacity,1))}.ring-indigo-200{--tw-ring-opacity:1;--tw-ring-color:rgb(199 210 254/var(--tw-ring-opacity,1))}.ring-teal-200{--tw-ring-opacity:1;--tw-ring-color:rgb(153 246 228/var(--tw-ring-opacity,1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.selection\:bg-teal-100 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.selection\:bg-teal-100 ::selection{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.selection\:text-teal-900 ::-moz-selection{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.selection\:text-teal-900 ::selection{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.selection\:bg-teal-100::-moz-selection{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.selection\:bg-teal-100::selection{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.selection\:text-teal-900::-moz-selection{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.selection\:text-teal-900::selection{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-indigo-300:hover{--tw-border-opacity:1;border-color:rgb(165 180 252/var(--tw-border-opacity,1))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.hover\:border-teal-300:hover{--tw-border-opacity:1;border-color:rgb(94 234 212/var(--tw-border-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:text-teal-900:hover{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:mt-0{margin-top:0}.sm\:inline{display:inline}.sm\:h-64{height:16rem}.sm\:h-72{height:18rem}.sm\:h-80{height:20rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:space-x-6>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.5rem*var(--tw-space-x-reverse));margin-left:calc(1.5rem*(1 - var(--tw-space-x-reverse)))}.sm\:self-center{align-self:center}.sm\:p-6{padding:1.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:w-1\/3{width:33.333333%}.lg\:w-2\/3{width:66.666667%}.lg\:w-96{width:24rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-3xl{font-size:1.875rem;line-height:2.25rem}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}}</style></head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- EN-TÊTE PRINCIPAL -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-semibold tracking-wide uppercase mb-3">
+                        <span>Cours d'Actuariat</span>
+                        <span>•</span>
+                        <span>Chapitres 0 à 9</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                        Introduction à l'Actuariat
+                        <span class="block sm:inline text-teal-400 font-semibold text-xl sm:text-2xl lg:text-3xl mt-1 sm:mt-0"> — Fil Conducteur & Simulateurs</span>
+                    </h1>
+                    <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <strong class="text-white">Le fil conducteur : l'inversion du cycle de production.</strong> Contrairement à l'industrie, l'assureur fixe la prime <em>avant</em> de connaître le coût réel des sinistres. Tout le cours construit les outils mathématiques pour <span class="text-amber-300 font-medium">tarifer justement</span> et <span class="text-teal-300 font-medium">éviter la ruine</span>.
+                    </p>
+                </div>
+
+                <!-- Encart synthétique Non-Vie vs Vie -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0 lg:w-96">
+                    <div class="bg-slate-800/80 border border-teal-500/30 rounded-xl p-3.5">
+                        <div class="flex items-center gap-2 text-teal-300 font-bold text-xs uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+                            Non-Vie (Ch. 1 → 8)
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-snug">
+                            Horizon court (1 an). L'enjeu majeur est le <strong class="text-white">risque de variance</strong> (fréquence et gros sinistres).
+                        </p>
+                    </div>
+                    <div class="bg-slate-800/80 border border-amber-500/30 rounded-xl p-3.5">
+                        <div class="flex items-center gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            Vie (Ch. 9)
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-snug">
+                            Horizon long. L'enjeu majeur est la <strong class="text-white">durée de vie</strong> et le <strong class="text-white">risque de taux</strong> (actualisation).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION PRINCIPALE (2 ONGLETS) -->
+    <div class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex space-x-2 sm:space-x-6 overflow-x-auto no-scrollbar" aria-label="Navigation principale">
+                <button id="tab-btn-parcours" onclick="switchMainTab('parcours')"
+                    class="py-4 px-3 sm:px-4 border-b-2 font-semibold text-sm sm:text-base whitespace-nowrap transition-colors border-teal-600 text-teal-700 flex items-center gap-2">
+                    <span>🗺️</span>
+                    <span>Parcours & Fil Conducteur (Ch. 0 → 9)</span>
+                </button>
+                <button id="tab-btn-labo" onclick="switchMainTab('labo')"
+                    class="py-4 px-3 sm:px-4 border-b-2 font-semibold text-sm sm:text-base whitespace-nowrap transition-colors border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2">
+                    <span>🧪</span>
+                    <span>Laboratoire Interactif (Simulateurs)</span>
+                </button>
+            <button id="tab-btn-plus" onclick="switchMainTab('plus')" class="py-4 px-3 border-b-2 border-transparent text-slate-500 font-semibold text-sm whitespace-nowrap">Nouveaux simulateurs</button><button id="tab-btn-form" onclick="switchMainTab('form')" class="py-4 px-3 border-b-2 border-transparent text-slate-500 font-semibold text-sm whitespace-nowrap">Formulaire</button><button id="tab-btn-exo" onclick="switchMainTab('exo')" class="py-4 px-3 border-b-2 border-transparent text-slate-500 font-semibold text-sm whitespace-nowrap">Exercices</button></nav>
+        </div>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ============================================================== -->
+        <!-- ONGLET 1 : PARCOURS & FIL CONDUCTEUR                           -->
+        <!-- ============================================================== -->
+        <section id="view-parcours" class="space-y-6">
+            <!-- Légende des groupes -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-sm text-slate-600 font-medium">
+                    Cliquez sur un chapitre pour comprendre <strong class="text-slate-900">le problème posé</strong> et <strong class="text-slate-900">pourquoi l'outil est introduit</strong> :
+                </div>
+                <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+                    <span class="flex items-center gap-1.5 text-indigo-700"><span class="w-3 h-3 rounded-full bg-indigo-600"></span> Fondations (Ch. 0-3)</span>
+                    <span class="flex items-center gap-1.5 text-teal-700"><span class="w-3 h-3 rounded-full bg-teal-600"></span> Non-Vie : Risque & Tarifs (Ch. 4-8)</span>
+                    <span class="flex items-center gap-1.5 text-amber-700"><span class="w-3 h-3 rounded-full bg-amber-500"></span> Assurance Vie (Ch. 9)</span>
+                </div>
+            </div>
+
+            <!-- Frise / Carte interactive des 10 chapitres -->
+            <div id="chapters-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                <!-- Généré dynamiquement en JS -->
+            </div>
+
+            <!-- Fiche détaillée du chapitre sélectionné -->
+            <div id="chapter-detail-card" class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden transition-all">
+                <!-- En-tête de la fiche -->
+                <div id="detail-header" class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span id="detail-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider mb-2"></span>
+                        <h2 id="detail-title" class="text-xl sm:text-2xl font-bold text-slate-900"></h2>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-center">
+                        <button id="btn-prev-ch" onclick="navigateChapter(-1)" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            ← Précédent
+                        </button>
+                        <button id="btn-next-ch" onclick="navigateChapter(1)" class="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            Chapitre suivant →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 blocs de contenu -->
+                <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Bloc 1 : Problème -->
+                    <div class="bg-rose-50/60 border border-rose-200/70 rounded-xl p-5">
+                        <h3 class="flex items-center gap-2 font-bold text-rose-900 text-base mb-2.5">
+                            <span>🎯</span> Le Problème à résoudre
+                        </h3>
+                        <p id="detail-problem" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+                    </div>
+
+                    <!-- Bloc 2 : Outils -->
+                    <div class="bg-teal-50/60 border border-teal-200/70 rounded-xl p-5">
+                        <h3 class="flex items-center gap-2 font-bold text-teal-900 text-base mb-2.5">
+                            <span>🛠️</span> Les Outils introduits (et pourquoi)
+                        </h3>
+                        <div id="detail-tools" class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-2"></div>
+                    </div>
+
+                    <!-- Bloc 3 : Formules clés -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <h3 class="flex items-center gap-2 font-bold text-slate-900 text-base mb-3">
+                            <span>📐</span> Formules clés
+                        </h3>
+                        <div id="detail-formulas" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Bloc 4 : Intuition & Lien -->
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="flex items-center gap-2 font-bold text-amber-900 text-base mb-2.5">
+                                <span>💡</span> Intuition & Lien avec la suite
+                            </h3>
+                            <p id="detail-intuition" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+                        </div>
+                        <div id="detail-sim-cta" class="mt-4 pt-3 border-t border-amber-200/60 hidden">
+                            <button id="btn-go-sim" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-900 transition">
+                                <span>🧪 Tester ce concept dans le Laboratoire Interactif →</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- ONGLET 2 : LABORATOIRE INTERACTIF (4 SIMULATEURS)              -->
+        <!-- ============================================================== -->
+        <section id="view-labo" class="hidden space-y-6">
+            <!-- Sous-onglets des 4 simulateurs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <button id="sim-btn-1" onclick="switchSimTab(1)" class="sim-tab-btn text-left p-4 rounded-xl border-2 border-teal-600 bg-teal-50/70 shadow-sm transition">
+                    <div class="text-xs font-bold text-teal-700 uppercase tracking-wider">Ch. 1 & 2</div>
+                    <div class="font-bold text-slate-900 mt-0.5">1. Mutualisation & Ruine</div>
+                    <div class="text-xs text-slate-600 mt-1">Effet de K et du chargement η</div>
+                </button>
+                <button id="sim-btn-2" onclick="switchSimTab(2)" class="sim-tab-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 shadow-sm transition">
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ch. 5</div>
+                    <div class="font-bold text-slate-900 mt-0.5">2. Surdispersion & Bonus</div>
+                    <div class="text-xs text-slate-600 mt-1">Lois de comptage & Delaporte</div>
+                </button>
+                <button id="sim-btn-3" onclick="switchSimTab(3)" class="sim-tab-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 shadow-sm transition">
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ch. 7</div>
+                    <div class="font-bold text-slate-900 mt-0.5">3. Panjer vs Normale</div>
+                    <div class="text-xs text-slate-600 mt-1">Loi exacte & danger des queues</div>
+                </button>
+                <button id="sim-btn-4" onclick="switchSimTab(4)" class="sim-tab-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 shadow-sm transition">
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ch. 8</div>
+                    <div class="font-bold text-slate-900 mt-0.5">4. Crédibilité Bühlmann</div>
+                    <div class="text-xs text-slate-600 mt-1">Facteur Z & prime pondérée</div>
+                </button>
+            </div>
+
+            <!-- SIMULATEUR 1 : MUTUALISATION & RUINE -->
+            <div id="sim-panel-1" class="bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6">
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <!-- Contrôles -->
+                    <div class="lg:w-1/3 space-y-5">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Mutualisation & Probabilité de Ruine</h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Sans chargement (η = 0), le TCL garantit que l'assureur perd 1 fois sur 2. Dès que η > 0, la LGN fait chuter la ruine vers 0.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1">
+                                    <label for="sim1-k">Nombre d'assurés (K)</label>
+                                    <span id="sim1-k-val" class="text-teal-700 font-mono">1 000</span>
+                                </div>
+                                <input type="range" id="sim1-k" min="1" max="4" step="0.05" value="3" class="w-full" oninput="updateSim1()">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+                                    <span>10</span><span>100</span><span>1 000</span><span>10 000</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1">
+                                    <label for="sim1-eta">Chargement de sécurité (η)</label>
+                                    <span id="sim1-eta-val" class="text-teal-700 font-mono">5.0 %</span>
+                                </div>
+                                <input type="range" id="sim1-eta" min="0" max="20" step="0.5" value="5" class="w-full" oninput="updateSim1()">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+                                    <span>0% (Prime pure)</span><span>10%</span><span>20%</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-semibold mb-1">
+                                    <label for="sim1-cv">Coeff. de variation (σ / m)</label>
+                                    <span id="sim1-cv-val" class="text-teal-700 font-mono">3.0</span>
+                                </div>
+                                <input type="range" id="sim1-cv" min="0.5" max="5" step="0.1" value="3" class="w-full" oninput="updateSim1()">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+                                    <span>0.5 (Stable)</span><span>3.0 (Standard)</span><span>5.0 (Volatile)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Résultat chiffré -->
+                        <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase font-semibold">Probabilité de ruine estimée</div>
+                                <div class="text-xs text-slate-400 mt-0.5 math-formula">P_ruine ≈ 1 − Φ( η·√K / CV )</div>
+                            </div>
+                            <div id="sim1-pruine" class="text-2xl sm:text-3xl font-extrabold text-teal-400 font-mono">29.9%</div>
+                        </div>
+                    </div>
+
+                    <!-- Graphique -->
+                    <div class="lg:w-2/3 flex flex-col">
+                        <div class="relative h-72 sm:h-80 w-full">
+                            <canvas id="chart-sim1"></canvas>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3 text-center">
+                            La ligne rouge pointillée montre le cas <strong>η = 0</strong> (prime pure seule) : la ruine reste bloquée à 50% quelle que soit la taille du portefeuille.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATEUR 2 : SURDISPERSION & BONUS-MALUS -->
+            <div id="sim-panel-2" class="hidden bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Partie gauche : Comparaison des 3 lois -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Sous-dispersion, Équidispersion & Surdispersion</h3>
+                                <p class="text-xs text-slate-600">Trois lois de comptage ayant exactement la même moyenne μ.</p>
+                            </div>
+                            <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 shrink-0">
+                                <div class="flex items-center justify-between gap-3 text-xs font-semibold mb-1">
+                                    <label for="sim2-mu">Moyenne μ :</label>
+                                    <span id="sim2-mu-val" class="text-teal-700 font-mono">2.0</span>
+                                </div>
+                                <input type="range" id="sim2-mu" min="1" max="5" step="0.5" value="2" class="w-36" oninput="updateSim2Chart()">
+                            </div>
+                        </div>
+                        <div class="relative h-64 sm:h-72 w-full">
+                            <canvas id="chart-sim2"></canvas>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="p-2 rounded-lg bg-indigo-50 border border-indigo-100">
+                                <div class="font-bold text-indigo-800">Binomiale</div>
+                                <div id="sim2-var-bin" class="text-indigo-600 font-mono mt-0.5">Var = 1.0</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-teal-50 border border-teal-100">
+                                <div class="font-bold text-teal-800">Poisson</div>
+                                <div id="sim2-var-poi" class="text-teal-600 font-mono mt-0.5">Var = 2.0</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-amber-50 border border-amber-100">
+                                <div class="font-bold text-amber-800">Binom. Négative</div>
+                                <div id="sim2-var-nb" class="text-amber-700 font-mono mt-0.5">Var = 4.0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partie droite : Calculateur Delaporte -->
+                    <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold uppercase mb-1">Bonus-Malus (Delaporte)</div>
+                            <h4 class="font-bold text-slate-900">Indice de fréquence a posteriori</h4>
+                            <p class="text-xs text-slate-600 mt-1 math-formula">
+                                I<sub>t</sub> = (1 + S / a) / (1 + t / b)
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <label for="sim2-t">Années d'observation (t)</label>
+                                    <span id="sim2-t-val" class="font-mono text-teal-700">3 ans</span>
+                                </div>
+                                <input type="range" id="sim2-t" min="1" max="15" step="1" value="3" class="w-full" oninput="updateSim2Delaporte()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <label for="sim2-s">Total sinistres observés (S = Σ nᵢ)</label>
+                                    <span id="sim2-s-val" class="font-mono text-teal-700">0 sinistre</span>
+                                </div>
+                                <input type="range" id="sim2-s" min="0" max="6" step="1" value="0" class="w-full" oninput="updateSim2Delaporte()">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <label for="sim2-a">Paramètre a</label>
+                                        <span id="sim2-a-val" class="font-mono text-slate-700">1</span>
+                                    </div>
+                                    <input type="range" id="sim2-a" min="0.5" max="5" step="0.5" value="1" class="w-full" oninput="updateSim2Delaporte()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <label for="sim2-b">Paramètre b</label>
+                                        <span id="sim2-b-val" class="font-mono text-slate-700">10</span>
+                                    </div>
+                                    <input type="range" id="sim2-b" min="2" max="20" step="1" value="10" class="w-full" oninput="updateSim2Delaporte()">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 text-white rounded-xl p-4 text-center">
+                            <div class="text-xs text-slate-400 uppercase font-semibold">Coefficient de prime (I<sub>t</sub>)</div>
+                            <div id="sim2-it-val" class="text-3xl font-extrabold text-teal-400 font-mono my-1">0.769</div>
+                            <div id="sim2-it-desc" class="text-xs text-teal-200 font-medium">Bonus de -23.1% par rapport à la prime pure</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATEUR 3 : PANJER VS NORMALE -->
+            <div id="sim-panel-3" class="hidden bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6">
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Algorithme de Panjer (Exact) vs Approximation Normale</h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Poisson composée N ~ P(λ) avec coûts entiers Y ∈ {1, 2, 3, 4} (probas : 0.50, 0.30, 0.15, 0.05).
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1 gap-4">
+                                    <label for="sim3-lambda">Fréquence moyenne (λ)</label>
+                                    <span id="sim3-lambda-val" class="text-teal-700 font-mono">10</span>
+                                </div>
+                                <input type="range" id="sim3-lambda" min="2" max="20" step="1" value="10" class="w-40" oninput="updateSim3()">
+                            </div>
+                            <div class="text-xs border-l border-slate-200 pl-4 space-y-0.5 font-mono text-slate-700">
+                                <div>E[S] = <span id="sim3-es" class="font-bold">17.5</span></div>
+                                <div>σ(S) = <span id="sim3-sig" class="font-bold">6.20</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Graphique -->
+                        <div class="lg:col-span-7">
+                            <div class="relative h-72 sm:h-80 w-full">
+                                <canvas id="chart-sim3"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Tableau comparatif des queues -->
+                        <div class="lg:col-span-5 space-y-3">
+                            <h4 class="font-bold text-slate-800 text-sm">Comparaison de la queue droite : P(S > x)</h4>
+                            <div class="overflow-hidden rounded-xl border border-slate-200">
+                                <table class="w-full text-xs sm:text-sm text-left">
+                                    <thead class="bg-slate-100 text-slate-700 font-semibold">
+                                        <tr>
+                                            <th class="px-3 py-2">Seuil x</th>
+                                            <th class="px-3 py-2 text-teal-800">Exacte (Panjer)</th>
+                                            <th class="px-3 py-2 text-rose-700">Normale</th>
+                                            <th class="px-3 py-2">Sous-estimation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sim3-table-body" class="divide-y divide-slate-100 font-mono text-xs">
+                                        <!-- Rempli en JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-900 leading-relaxed">
+                                <strong>⚠️ Piège actuariel :</strong> Plus le seuil <em>x</em> est élevé, plus la loi normale sous-estime la vraie probabilité de ruine car elle ignore l'asymétrie positive de la loi composée.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATEUR 4 : CRÉDIBILITÉ DE BÜHLMANN -->
+            <div id="sim-panel-4" class="hidden bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Contrôles -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Modèle de Crédibilité de Bühlmann</h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Compromise optimal entre l'expérience propre de l'assuré (S̄<sub>k</sub>) et la moyenne du portefeuille (m).
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3.5">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <label for="sim4-t">Années d'historique (t)</label>
+                                    <span id="sim4-t-val" class="font-mono text-teal-700">5 ans</span>
+                                </div>
+                                <input type="range" id="sim4-t" min="1" max="30" step="1" value="5" class="w-full" oninput="updateSim4()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <label for="sim4-sig2">Bruit interne (Σ²)</label>
+                                    <span id="sim4-sig2-val" class="font-mono text-teal-700">500</span>
+                                </div>
+                                <input type="range" id="sim4-sig2" min="50" max="2000" step="50" value="500" class="w-full" oninput="updateSim4()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <label for="sim4-m2">Hétérogénéité entre contrats (M²)</label>
+                                    <span id="sim4-m2-val" class="font-mono text-teal-700">100</span>
+                                </div>
+                                <input type="range" id="sim4-m2" min="10" max="500" step="10" value="100" class="w-full" oninput="updateSim4()">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <label for="sim4-sbar">Moy. assuré (S̄)</label>
+                                        <span id="sim4-sbar-val" class="font-mono text-indigo-700">50 €</span>
+                                    </div>
+                                    <input type="range" id="sim4-sbar" min="0" max="300" step="10" value="50" class="w-full" oninput="updateSim4()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <label for="sim4-m">Moy. collective (m)</label>
+                                        <span id="sim4-m-val" class="font-mono text-slate-700">100 €</span>
+                                    </div>
+                                    <input type="range" id="sim4-m" min="20" max="300" step="10" value="100" class="w-full" oninput="updateSim4()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Résultats & Graphique -->
+                    <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+                        <!-- Jauge Z et Prime finale -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-900 text-white rounded-xl p-4">
+                                <div class="text-xs text-slate-400 uppercase font-semibold">Facteur de crédibilité (Z)</div>
+                                <div id="sim4-z-val" class="text-3xl font-extrabold text-teal-400 font-mono mt-1">50.0 %</div>
+                                <div class="w-full bg-slate-700 rounded-full h-2.5 mt-3 overflow-hidden">
+                                    <div id="sim4-z-bar" class="bg-teal-400 h-2.5 rounded-full transition-all duration-200" style="width: 50%"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                    <span>0% (Collectif)</span>
+                                    <span>100% (Individuel)</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 flex flex-col justify-center">
+                                <div class="text-xs text-teal-800 uppercase font-bold">Prime de Bühlmann finale</div>
+                                <div id="sim4-prime-val" class="text-3xl font-extrabold text-slate-900 font-mono mt-1">75.0 €</div>
+                                <div id="sim4-prime-formula" class="text-xs text-teal-800 mt-2 font-mono">
+                                    0.50 × 50€ + 0.50 × 100€
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Courbe Z(t) -->
+                        <div class="relative h-56 sm:h-64 w-full">
+                            <canvas id="chart-sim4"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <section id="view-plus" class="hidden space-y-6"><div class="card"><h2>Queues épaisses : Gamma, lognormale, Pareto (Ch. 4)</h2><div class="grid sm:grid-cols-3 gap-3"><label>Moyenne : <b></b><input type="range" id="m" min="1" max="10" step="0.5" value="1"></label><label>Coefficient de variation : <b></b><input type="range" id="cv" min="0.2" max="3" step="0.1" value="1"></label></div><div class="out" id="oT"></div><div style="height:300px"><canvas id="cT"></canvas></div></div><div class="card"><h2>Franchise et fréquence déclarée (Ch. 6)</h2><div class="grid sm:grid-cols-3 gap-3"><label>λ : <b></b><input type="range" id="l" min="1" max="50" step="1" value="12"></label><label>Coût moyen (loi exponentielle) : <b></b><input type="range" id="mu" min="100" max="3000" step="100" value="1000"></label><label>Franchise κ : <b></b><input type="range" id="k" min="0" max="5000" step="50" value="500"></label></div><div class="out" id="oF"></div><div style="height:300px"><canvas id="cF"></canvas></div></div><div class="card"><h2>Assurance vie : provision ₖV (Ch. 9)</h2><div class="grid sm:grid-cols-3 gap-3"><label>Table <select id="tb" class="border rounded"><option value="j">Table jouet (ω=5)</option><option value="d">De Moivre (ω=100)</option></select></label><label>Âge x : <b></b><input type="range" id="x" min="0" max="90" step="1" value="0"></label><label>Durée n : <b></b><input type="range" id="n" min="1" max="60" step="1" value="3"></label><label>Taux i (%) : <b></b><input type="range" id="i" min="0" max="10" step="0.5" value="5"></label></div><div class="out" id="oV"></div><div style="height:300px"><canvas id="cV"></canvas></div></div><div class="card"><h2>Spirale d’antisélection à deux groupes (Ch. 2)</h2><div class="grid sm:grid-cols-3 gap-3"><label>Coût du haut risque (bas risque = 100) : <b></b><input type="range" id="h" min="100" max="500" step="10" value="300"></label><label>Part de bas risques (%) : <b></b><input type="range" id="q" min="5" max="95" step="5" value="60"></label><label>Surprime tolérée par le bas risque (%) : <b></b><input type="range" id="tol" min="0" max="150" step="5" value="30"></label></div><div class="out" id="oA"></div><div style="height:300px"><canvas id="cA"></canvas></div></div></section><section id="view-form" class="hidden card"><h2>Formulaire</h2><input id="fq" class="border rounded p-2 w-full mb-3" placeholder="Filtrer : Poisson, Pareto, provision…"><table id="fm" class="w-full"></table></section><section id="view-exo" class="hidden space-y-3"></section>
+</main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>Visualisation pédagogique basée sur le cours <em>Introduction à l'Actuariat</em> (Ch. 0 à 9).</div>
+            <div>Modèles individuel & collectif • Lois composées • Panjer • Bühlmann • Assurance Vie</div>
+        </div>
+    </footer>
+
+    <!-- LOGIQUE JAVASCRIPT -->
+    <script>
+        // =====================================================================
+        // 1. DONNÉES PÉDAGOGIQUES DES 10 CHAPITRES (Ch. 0 à 9)
+        // =====================================================================
+        const chaptersData = [
+            {
+                id: 0,
+                shortTitle: "Rappels",
+                title: "Chapitre 0 — Rappels de probabilités et vocabulaire",
+                group: "Fondations",
+                color: "indigo",
+                problem: "Avant de modéliser des contrats d'assurance, il faut un langage rigoureux pour manipuler des pertes aléatoires et effectuer des calculs « en deux temps » (d'abord un nombre aléatoire de sinistres, ensuite leurs coûts).",
+                tools: [
+                    "<strong>Fonction de survie F̄(x) = P(X > x)</strong> : répond directement à la question de l'assureur « quelle est la probabilité de dépasser un seuil ? ».",
+                    "<strong>LGN et TCL</strong> : la Loi des Grands Nombres donne la convergence de la moyenne, tandis que le Théorème Central Limite mesure la taille et la forme gaussienne des fluctuations.",
+                    "<strong>Espérance & Variance totales</strong> : permettent de calculer les moments d'un phénomène aléatoire conditionné par une autre variable."
+                ],
+                formulas: [
+                    "F̄<sub>X</sub>(x) = P(X > x) = 1 − F<sub>X</sub>(x)",
+                    "E[X] = E[ E[X | N] ]",
+                    "Var(X) = E[ Var(X | N) ] + Var( E[X | N] )"
+                ],
+                intuition: "La LGN seule ne suffit jamais pour calculer une probabilité de ruine : elle dit que le coût moyen tend vers E[X], mais pas à quelle fréquence il le dépasse. C'est ce qui va motiver le chargement de sécurité dès le Chapitre 1.",
+                simTab: null
+            },
+            {
+                id: 1,
+                shortTitle: "Principes",
+                title: "Chapitre 1 — Notions et principes de base de l'assurance",
+                group: "Fondations",
+                color: "indigo",
+                problem: "À cause de l'inversion du cycle de production, l'assureur fixe le prix avant de connaître le coût. S'il demande la prime pure E[X], le TCL montre qu'il est perdant 1 fois sur 2 ! De plus, un tarif unique provoque l'antisélection (les bons risques partent).",
+                tools: [
+                    "<strong>Chargement de sécurité (η > 0)</strong> : majore la prime pure pour que la probabilité de ruine tende vers 0 quand le nombre d'assurés K grandit (effet de mutualisation).",
+                    "<strong>Réserve de solvabilité & Réassurance</strong> : coussins financiers pour absorber les sinistres exceptionnels.",
+                    "<strong>Compromis Mutualisation / Segmentation</strong> : regrouper pour lisser le hasard, mais séparer pour éviter l'antisélection."
+                ],
+                formulas: [
+                    "Prime pure = E[X] &nbsp;|&nbsp; Prime chargée = (1 + η)·E[X]",
+                    "Si η = 0 : P<sub>ruine</sub> → 1/2 (TCL)",
+                    "Si η > 0 : P<sub>ruine</sub> → 0 quand K → ∞ (LGN)"
+                ],
+                intuition: "Mettre en commun des pertes incertaines transforme une catastrophe individuelle en une charge régulière. Pour quantifier précisément cette ruine sur un portefeuille, il faut maintenant formaliser le cumul des sinistres S au Chapitre 2.",
+                simTab: 1
+            },
+            {
+                id: 2,
+                shortTitle: "Modèles",
+                title: "Chapitre 2 — Modélisation actuarielle (Individuel & Collectif)",
+                group: "Fondations",
+                color: "indigo",
+                problem: "Comment écrire mathématiquement le coût total S d'un portefeuille sur une période et définir formellement la faillite (ruine) en incluant réserves et réassurance ?",
+                tools: [
+                    "<strong>Modèle individuel</strong> : on additionne contrat par contrat (nombre de termes n déterministe).",
+                    "<strong>Modèle collectif</strong> : on additionne sinistre par sinistre (nombre de termes N aléatoire), plus naturel en pratique.",
+                    "<strong>Produit de convolution & Critère de ruine</strong> : donne la loi exacte d'une somme et intègre le taux de rétention α (réassurance) et la réserve R."
+                ],
+                formulas: [
+                    "Individuel : S = ∑<sub>k=1..n</sub> X<sub>k</sub> &nbsp;⇒&nbsp; F<sub>S</sub> = F<sub>X</sub><sup>⋆n</sup>",
+                    "Collectif : S = ∑<sub>k=1..N</sub> Y<sub>k</sub> &nbsp;⇒&nbsp; Var(S) = E[N]Var(Y) + Var(N)E[Y]²",
+                    "P<sub>ruine</sub> = 1 − F<sub>S</sub>( (1 + η)E[S] + R/α )"
+                ],
+                intuition: "Dans le modèle collectif, la variance a deux sources : la variabilité du coût et celle de la fréquence. Problème : calculer la loi exacte de S par convolutions successives est trop lourd. On introduit donc un outil algébrique puissant au Chapitre 3.",
+                simTab: 1
+            },
+            {
+                id: 3,
+                shortTitle: "Fct génératrice",
+                title: "Chapitre 3 — Fonction génératrice des moments & lien des modèles",
+                group: "Fondations",
+                color: "indigo",
+                problem: "Les convolutions sont impraticables pour n grand, et on ignore encore dans quel cas précis le modèle individuel et le modèle collectif décrivent exactement la même réalité.",
+                tools: [
+                    "<strong>Fonction génératrice L<sub>Y</sub>(θ) = E[e<sup>θY</sup>]</strong> : transforme une somme de variables indépendantes en un simple produit et donne tous les moments par dérivation en 0.",
+                    "<strong>Fonction génératrice entière g<sub>Z</sub>(s) = E[s<sup>Z</sup>]</strong> : version simplifiée pour les nombres entiers de sinistres.",
+                    "<strong>Modèle collectif étendu</strong> : relie rigoureusement les deux visions du portefeuille."
+                ],
+                formulas: [
+                    "Individuel : L<sub>S</sub>(θ) = (L<sub>X</sub>(θ))<sup>K</sup>",
+                    "Collectif : L<sub>S</sub>(θ) = g<sub>N</sub>( L<sub>Y</sub>(θ) )",
+                    "X<sub>1</sub>, ..., X<sub>K</sub> indépendants ⇔ N suit une loi de Poisson"
+                ],
+                intuition: "La loi de Poisson joue un rôle magique : c'est la seule qui préserve l'indépendance quand on répartit des sinistres au hasard entre assurés. Maintenant que le cadre est prêt, il faut choisir des lois réalistes pour les coûts (Ch. 4) et les nombres (Ch. 5).",
+                simTab: null
+            },
+            {
+                id: 4,
+                shortTitle: "Coûts",
+                title: "Chapitre 4 — Coût des sinistres et queues épaisses",
+                group: "Non-Vie",
+                color: "teal",
+                problem: "La loi normale est symétrique et prend des valeurs négatives : elle ne convient pas au montant d'un sinistre individuel. Surtout, l'assureur redoute les sinistres extrêmes (queues épaisses) qui peuvent le ruiner.",
+                tools: [
+                    "<strong>Lois asymétriques positives</strong> : Gamma, puis transformation exponentielle Y = e<sup>X</sup> pour créer des queues épaisses (<strong>Lognormale, Loggamma, Pareto</strong>).",
+                    "<strong>Estimation paramétrique</strong> : méthode des moments (rapide) et maximum de vraisemblance (EMV, invariant par transformation).",
+                    "<strong>Choix du modèle</strong> : Q-Q plot, distance du χ² et test de Kolmogorov-Smirnov."
+                ],
+                formulas: [
+                    "Transformation : Y = e<sup>X</sup> ⇒ f<sub>Y</sub>(y) = f<sub>X</sub>(ln y) / y",
+                    "Pareto P(a, α) : F̄(y) = (a / y)<sup>α</sup> (décroissance en puissance)",
+                    "Sous-additivité gaussienne : s ≤ s<sub>1</sub> + s<sub>2</sub> (gain de mutualisation)"
+                ],
+                intuition: "Deux lois ayant exactement la même moyenne et la même variance (ex. Gamma vs Pareto) peuvent donner des probabilités de gros sinistres différentes d'un facteur 10⁵⁰ ! Une fois le coût modélisé, on s'attaque à la fréquence au Chapitre 5.",
+                simTab: null
+            },
+            {
+                id: 5,
+                shortTitle: "Nombres",
+                title: "Chapitre 5 — Nombre de sinistres, surdispersion & Bonus-Malus",
+                group: "Non-Vie",
+                color: "teal",
+                problem: "Sur des données réelles d'assurance, la variance du nombre de sinistres est presque toujours supérieure à la moyenne (surdispersion). La loi de Poisson classique (Var = Moy) échoue donc au test d'adéquation.",
+                tools: [
+                    "<strong>Trois lois de comptage</strong> : Binomiale (Var < Moy), Poisson (Var = Moy), <strong>Binomiale Négative</strong> (Var > Moy).",
+                    "<strong>Test du χ²</strong> : valide ou rejette l'adéquation aux données observées.",
+                    "<strong>Mélanges de Poisson & Modèle de Delaporte</strong> : un paramètre de risque caché Λ ~ γ(a, b) explique la surdispersion (donne une Binomiale Négative) et permet de calculer un tarif a posteriori (Bonus-Malus)."
+                ],
+                formulas: [
+                    "Mélange de Poisson : Var(N) = E[Λ] + Var(Λ) ≥ E[N]",
+                    "Mélange Gamma-Poisson ⇒ N ~ NB(a, 1/(b+1))",
+                    "Indice de Delaporte : I<sub>t</sub> = (1 + ∑n<sub>i</sub> / a) / (1 + t / b)"
+                ],
+                intuition: "L'hétérogénéité cachée des assurés crée mathématiquement de la surdispersion. Chaque année sans sinistre fait baisser notre estimation du risque caché Λ (bonus). On assemble maintenant fréquence et coût au Chapitre 6.",
+                simTab: 2
+            },
+            {
+                id: 6,
+                shortTitle: "Composées",
+                title: "Chapitre 6 — Lois composées et Poisson composée",
+                group: "Non-Vie",
+                color: "teal",
+                problem: "En assemblant N (Ch. 5) et Y<sub>k</sub> (Ch. 4) dans le modèle collectif S = ∑<sub>k=1..N</sub> Y<sub>k</sub>, comment manipuler la loi globale de S, notamment lorsqu'on fusionne deux portefeuilles ou qu'on introduit une franchise ?",
+                tools: [
+                    "<strong>Loi composée LC(P<sub>N</sub>, P<sub>X</sub>)</strong> : mélange de convolutions (avec un atome en 0 dès que P(N=0) > 0).",
+                    "<strong>Loi de Poisson composée PC(λ, P<sub>X</sub>)</strong> : stable par addition de portefeuilles indépendants et par décomposition en catégories (ex. sinistres dépassant une franchise κ)."
+                ],
+                formulas: [
+                    "F<sub>S</sub> = ∑<sub>n≥0</sub> p<sub>n</sub> F<sub>Y</sub><sup>⋆n</sup> &nbsp;|&nbsp; L<sub>S</sub>(θ) = exp( −λ(1 − L<sub>X</sub>(θ)) )",
+                    "Moments PC : E[S] = λE[X], &nbsp; Var(S) = λE[X²], &nbsp; μ<sub>3</sub>(S) = λE[X³]",
+                    "Franchise κ : Ñ ~ P(λ·q) avec q = P(X ≥ κ)"
+                ],
+                intuition: "La loi de Poisson composée est la reine du modèle collectif grâce à sa stabilité algébrique. Mais en pratique, sa fonction de répartition F<sub>S</sub> reste impossible à inverser à la main : il faut des méthodes de calcul numérique au Chapitre 7.",
+                simTab: null
+            },
+            {
+                id: 7,
+                shortTitle: "Approx. ruine",
+                title: "Chapitre 7 — Approximation de la probabilité de ruine",
+                group: "Non-Vie",
+                color: "teal",
+                problem: "Connaître les moments de S ne suffit pas pour calculer P<sub>ruine</sub> = P(S > s). Les convolutions sont trop coûteuses : comment approcher ou calculer exactement la queue de distribution de S ?",
+                tools: [
+                    "<strong>Approximations Normale & Gamma</strong> : égaler les deux premiers moments. Attention : la Normale sous-estime dangereusement la queue droite !",
+                    "<strong>Contrôles & Corrections</strong> : Berry-Esseen (vitesse de convergence), Chernoff (borne exponentielle sûre), Edgeworth et <em>Normal Power</em> (corrigent l'asymétrie).",
+                    "<strong>Algorithme de Panjer</strong> : récurrence exacte en O(n²) pour la Poisson composée à coûts entiers."
+                ],
+                formulas: [
+                    "Approx. Normale : P<sub>ruine</sub> ≈ 1 − Φ( (E[S]/σ(S)) · (η + R/(αE[S])) )",
+                    "Panjer : f<sub>S</sub>(0) = e<sup>−λ(1−f<sub>Y</sub>(0))</sup>",
+                    "f<sub>S</sub>(n) = (λ / n) ∑<sub>k=1..n</sub> k · f<sub>Y</sub>(k) · f<sub>S</sub>(n − k)"
+                ],
+                intuition: "Ne jamais faire confiance aveuglément à la loi normale dans les queues extrêmes : Panjer ou Normal Power sont bien plus fiables. Jusqu'ici tous les assurés avaient le même profil ; le Chapitre 8 lève cette hypothèse pour tarifer des assurés hétérogènes.",
+                simTab: 3
+            },
+            {
+                id: 8,
+                shortTitle: "Crédibilité",
+                title: "Chapitre 8 — Théorie de la crédibilité (Bühlmann)",
+                group: "Non-Vie",
+                color: "teal",
+                problem: "Dans un portefeuille hétérogène, si l'on tarife un assuré uniquement sur son propre historique, sa prime fluctue trop à cause du hasard. Si on lui applique la moyenne collective, on subit l'antisélection. Comment trouver le dosage optimal ?",
+                tools: [
+                    "<strong>Modèle de Bühlmann</strong> : cherche la meilleure approximation linéaire de la prime idéale μ(Λ<sub>k</sub>) en minimisant l'erreur quadratique.",
+                    "<strong>Facteur de crédibilité Z</strong> : pondère l'expérience propre face à la moyenne collective selon le rapport entre bruit interne (Σ²) et hétérogénéité (M²).",
+                    "<strong>Estimateurs sans biais</strong> : permettent d'estimer Σ² et M² directement sur les données du portefeuille."
+                ],
+                formulas: [
+                    "p<sub>k</sub> = Z · S̄<sub>k</sub> + (1 − Z) · m",
+                    "Z = t·M² / (Σ² + t·M²) = t / (t + Σ²/M²)",
+                    "Σ² = E[σ²(Λ)] (bruit) &nbsp;|&nbsp; M² = Var(μ(Λ)) (hétérogénéité)"
+                ],
+                intuition: "Plus on a d'années d'historique (t grand) ou plus les assurés sont différents entre eux (M² grand), plus Z tend vers 1 et on fait confiance à l'historique individuel. Cela clôt l'assurance Non-Vie ; le Chapitre 9 ouvre le monde de l'Assurance Vie.",
+                simTab: 4
+            },
+            {
+                id: 9,
+                shortTitle: "Assurance vie",
+                title: "Chapitre 9 — Introduction à l'assurance vie",
+                group: "Vie",
+                color: "amber",
+                problem: "En assurance vie, les contrats s'étalent sur des décennies. L'aléa principal est la durée de vie résiduelle T<sub>x</sub>, combiné à la valeur de l'argent dans le temps (taux d'intérêt i). De plus, une prime annuelle constante face à un risque de décès croissant crée un déséquilibre temporel.",
+                tools: [
+                    "<strong>Tables de mortalité & Force de mortalité μ<sub>x</sub></strong> : modélisent les probabilités de survie <sub>t</sub>p<sub>x</sub> et de décès <sub>t</sub>q<sub>x</sub>.",
+                    "<strong>Actualisation v = 1/(1+i) & VAP</strong> : la Valeur Actuelle Probable donne la prime pure unique des annuités viagères (ä<sub>x</sub>, a<sub>x</sub>) et des capitaux décès (A<sub>x</sub>).",
+                    "<strong>Provisions mathématiques</strong> : mettent de côté le trop-perçu des premières années pour financer le déficit futur."
+                ],
+                formulas: [
+                    "<sub>t</sub>p<sub>x</sub> = exp( −∫<sub>x..x+t</sub> μ<sub>y</sub> dy ) &nbsp;|&nbsp; <sub>s+t</sub>p<sub>x</sub> = <sub>t</sub>p<sub>x</sub> · <sub>s</sub>p<sub>x+t</sub>",
+                    "Annuité d'avance : ä<sub>x</sub> = ∑ v<sup>k</sup> <sub>k</sub>p<sub>x</sub> &nbsp;|&nbsp; Décès : A<sub>x</sub> = ∑ v<sup>j+1/2</sup> <sub>j</sub>p<sub>x</sub> q<sub>x+j</sub>",
+                    "Provision en k : <sub>k</sub>V = (E<sub>II</sub> − Π<sub>II</sub>) / (v<sup>k</sup> <sub>k</sub>p<sub>x</sub>)"
+                ],
+                intuition: "La provision mathématique possède une double lecture élégante : c'est à la fois ce qui a été encaissé en trop dans le passé (méthode rétrospective) et ce qu'il manquera pour honorer les engagements futurs (méthode prospective).",
+                simTab: null
+            }
+        ];
+
+        let currentChapterId = 0;
+
+        // =====================================================================
+        // 2. GESTION DES ONGLETS & AFFICHAGE DU PARCOURS
+        // =====================================================================
+        function switchMainTab(tab) {
+            const viewParcours = document.getElementById('view-parcours');
+            const viewLabo = document.getElementById('view-labo');
+            const btnParcours = document.getElementById('tab-btn-parcours');
+            const btnLabo = document.getElementById('tab-btn-labo');
+
+            if (tab === 'parcours') {
+                viewParcours.classList.remove('hidden');
+                viewLabo.classList.add('hidden');
+                btnParcours.className = "py-4 px-3 sm:px-4 border-b-2 font-semibold text-sm sm:text-base whitespace-nowrap transition-colors border-teal-600 text-teal-700 flex items-center gap-2";
+                btnLabo.className = "py-4 px-3 sm:px-4 border-b-2 font-semibold text-sm sm:text-base whitespace-nowrap transition-colors border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2";
+            } else {
+                viewParcours.classList.add('hidden');
+                viewLabo.classList.remove('hidden');
+                btnLabo.className = "py-4 px-3 sm:px-4 border-b-2 font-semibold text-sm sm:text-base whitespace-nowrap transition-colors border-teal-600 text-teal-700 flex items-center gap-2";
+                btnParcours.className = "py-4 px-3 sm:px-4 border-b-2 font-semibold text-sm sm:text-base whitespace-nowrap transition-colors border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 flex items-center gap-2";
+                // Ensure active chart renders properly when container becomes visible
+                updateActiveSim();
+            }
+        }
+
+        function renderChaptersGrid() {
+            const grid = document.getElementById('chapters-grid');
+            grid.innerHTML = '';
+
+            chaptersData.forEach(ch => {
+                const isSelected = ch.id === currentChapterId;
+                let borderClass, bgClass, numClass;
+
+                if (ch.color === 'indigo') {
+                    borderClass = isSelected ? 'border-indigo-600 ring-2 ring-indigo-200' : 'border-slate-200 hover:border-indigo-300';
+                    bgClass = isSelected ? 'bg-indigo-50/80' : 'bg-white';
+                    numClass = 'bg-indigo-600 text-white';
+                } else if (ch.color === 'teal') {
+                    borderClass = isSelected ? 'border-teal-600 ring-2 ring-teal-200' : 'border-slate-200 hover:border-teal-300';
+                    bgClass = isSelected ? 'bg-teal-50/80' : 'bg-white';
+                    numClass = 'bg-teal-600 text-white';
+                } else {
+                    borderClass = isSelected ? 'border-amber-500 ring-2 ring-amber-200' : 'border-slate-200 hover:border-amber-300';
+                    bgClass = isSelected ? 'bg-amber-50/80' : 'bg-white';
+                    numClass = 'bg-amber-500 text-white';
+                }
+
+                const btn = document.createElement('button');
+                btn.onclick = () => selectChapter(ch.id);
+                btn.className = `text-left p-3 rounded-xl border-2 transition-all shadow-sm flex flex-col justify-between ${borderClass} ${bgClass}`;
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between w-full mb-1.5">
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${numClass}">Ch. ${ch.id}</span>
+                        ${ch.simTab ? '<span title="Simulateur disponible" class="text-xs">🧪</span>' : ''}
+                    </div>
+                    <div class="font-bold text-slate-900 text-xs sm:text-sm leading-tight">${ch.shortTitle}</div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectChapter(id) {
+            currentChapterId = id;
+            const ch = chaptersData[id];
+            renderChaptersGrid();
+
+            // Badge styling
+            const badge = document.getElementById('detail-badge');
+            badge.textContent = `${ch.group} • Chapitre ${ch.id}`;
+            if (ch.color === 'indigo') {
+                badge.className = "inline-block px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider mb-2 bg-indigo-100 text-indigo-800";
+            } else if (ch.color === 'teal') {
+                badge.className = "inline-block px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider mb-2 bg-teal-100 text-teal-800";
+            } else {
+                badge.className = "inline-block px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider mb-2 bg-amber-100 text-amber-800";
+            }
+
+            document.getElementById('detail-title').textContent = ch.title;
+            document.getElementById('detail-problem').textContent = ch.problem;
+
+            const toolsEl = document.getElementById('detail-tools');
+            toolsEl.innerHTML = ch.tools.map(t => `<div class="flex items-start gap-2"><span class="text-teal-600 mt-0.5">▸</span><span>${t}</span></div>`).join('');
+
+            const formulasEl = document.getElementById('detail-formulas');
+            formulasEl.innerHTML = ch.formulas.map(f => `<div class="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm sm:text-base text-slate-800 math-formula shadow-xs overflow-x-auto">${f}</div>`).join('');
+
+            document.getElementById('detail-intuition').textContent = ch.intuition;
+
+            // Buttons state
+            document.getElementById('btn-prev-ch').disabled = (id === 0);
+            document.getElementById('btn-next-ch').disabled = (id === chaptersData.length - 1);
+
+            // Simulator CTA
+            const ctaBox = document.getElementById('detail-sim-cta');
+            const btnGoSim = document.getElementById('btn-go-sim');
+            if (ch.simTab) {
+                ctaBox.classList.remove('hidden');
+                btnGoSim.onclick = () => {
+                    switchMainTab('labo');
+                    switchSimTab(ch.simTab);
+                };
+            } else {
+                ctaBox.classList.add('hidden');
+            }
+        }
+
+        function navigateChapter(delta) {
+            const next = currentChapterId + delta;
+            if (next >= 0 && next < chaptersData.length) {
+                selectChapter(next);
+            }
+        }
+
+        // =====================================================================
+        // 3. FONCTIONS MATHÉMATIQUES UTILITAIRES
+        // =====================================================================
+        // Normal CDF Φ(x) via Abramowitz & Stegun approximation
+        function normalCDF(x) {
+            const t = 1 / (1 + 0.2316419 * Math.abs(x));
+            const d = 0.3989422804014327 * Math.exp(-x * x / 2);
+            const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+            return x >= 0 ? 1 - p : p;
+        }
+
+        function normalPDF(x, mean, std) {
+            const z = (x - mean) / std;
+            return Math.exp(-0.5 * z * z) / (std * Math.sqrt(2 * Math.PI));
+        }
+
+        function factorial(n) {
+            let res = 1;
+            for (let i = 2; i <= n; i++) res *= i;
+            return res;
+        }
+
+        function comb(n, k) {
+            if (k < 0 || k > n) return 0;
+            let res = 1;
+            for (let i = 1; i <= k; i++) {
+                res = res * (n - i + 1) / i;
+            }
+            return res;
+        }
+
+        // =====================================================================
+        // 4. GESTION DES 4 SIMULATEURS (CHART.JS)
+        // =====================================================================
+        let activeSim = 1;
+        let chartSim1 = null, chartSim2 = null, chartSim3 = null, chartSim4 = null;
+
+        function switchSimTab(num) {
+            activeSim = num;
+            for (let i = 1; i <= 4; i++) {
+                const panel = document.getElementById(`sim-panel-${i}`);
+                const btn = document.getElementById(`sim-btn-${i}`);
+                if (i === num) {
+                    panel.classList.remove('hidden');
+                    btn.className = "sim-tab-btn text-left p-4 rounded-xl border-2 border-teal-600 bg-teal-50/70 shadow-sm transition";
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = "sim-tab-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 shadow-sm transition";
+                }
+            }
+            updateActiveSim();
+        }
+
+        function updateActiveSim() {
+            if (activeSim === 1) updateSim1();
+            if (activeSim === 2) { updateSim2Chart(); updateSim2Delaporte(); }
+            if (activeSim === 3) updateSim3();
+            if (activeSim === 4) updateSim4();
+        }
+
+        // --- SIMULATEUR 1 : MUTUALISATION & RUINE ---
+        function updateSim1() {
+            const logK = parseFloat(document.getElementById('sim1-k').value);
+            const K = Math.round(Math.pow(10, logK));
+            const etaPct = parseFloat(document.getElementById('sim1-eta').value);
+            const eta = etaPct / 100;
+            const cv = parseFloat(document.getElementById('sim1-cv').value);
+
+            document.getElementById('sim1-k-val').textContent = K.toLocaleString('fr-FR');
+            document.getElementById('sim1-eta-val').textContent = etaPct.toFixed(1) + ' %';
+            document.getElementById('sim1-cv-val').textContent = cv.toFixed(1);
+
+            const pRuine = 1 - normalCDF((eta * Math.sqrt(K)) / cv);
+            document.getElementById('sim1-pruine').textContent = (pRuine * 100).toFixed(pRuine < 0.001 ? 3 : 1) + '%';
+
+            // Points for curve K from 10 to 10,000
+            const kLabels = [10, 30, 100, 300, 1000, 3000, 10000];
+            const dataEta = kLabels.map(k => (1 - normalCDF((eta * Math.sqrt(k)) / cv)) * 100);
+            const dataZero = kLabels.map(() => 50);
+
+            const ctx = document.getElementById('chart-sim1').getContext('2d');
+            if (chartSim1) chartSim1.destroy();
+
+            chartSim1 = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: kLabels.map(k => k.toLocaleString('fr-FR')),
+                    datasets: [
+                        {
+                            label: `Chargement η = ${etaPct.toFixed(1)}%`,
+                            data: dataEta,
+                            borderColor: '#0d9488',
+                            backgroundColor: 'rgba(13, 148, 136, 0.12)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#0d9488'
+                        },
+                        {
+                            label: 'Prime pure seule (η = 0%)',
+                            data: dataZero,
+                            borderColor: '#e11d48',
+                            borderWidth: 2,
+                            borderDash: [6, 6],
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 200 },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 55,
+                            title: { display: true, text: 'Probabilité de ruine (%)' }
+                        },
+                        x: {
+                            title: { display: true, text: "Nombre d'assurés K (échelle log)" }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top' }
+                    }
+                }
+            });
+        }
+
+        // --- SIMULATEUR 2 : SURDISPERSION & DELAPORTE ---
+        function updateSim2Chart() {
+            const mu = parseFloat(document.getElementById('sim2-mu').value);
+            document.getElementById('sim2-mu-val').textContent = mu.toFixed(1);
+
+            // Binomial(l, p) with l = ceil(2*mu) -> p = mu/l <= 0.5
+            const l = Math.max(4, Math.ceil(mu * 2));
+            const pBin = mu / l;
+            const varBin = mu * (1 - pBin);
+
+            // Poisson(mu)
+            const varPoi = mu;
+
+            // Negative Binomial(r=2, pNB) -> mean = r*p/(1-p) = mu => p = mu/(mu+r)
+            const r = 2;
+            const pNB = mu / (mu + r);
+            const varNB = mu / (1 - pNB);
+
+            document.getElementById('sim2-var-bin').textContent = `Var = ${varBin.toFixed(2)}`;
+            document.getElementById('sim2-var-poi').textContent = `Var = ${varPoi.toFixed(2)}`;
+            document.getElementById('sim2-var-nb').textContent = `Var = ${varNB.toFixed(2)}`;
+
+            const maxK = Math.max(10, Math.ceil(mu + 3 * Math.sqrt(varNB)));
+            const labels = [];
+            const dBin = [], dPoi = [], dNB = [];
+
+            for (let k = 0; k <= maxK; k++) {
+                labels.push(k);
+                dBin.push(k <= l ? comb(l, k) * Math.pow(pBin, k) * Math.pow(1 - pBin, l - k) : 0);
+                dPoi.push(Math.exp(-mu) * Math.pow(mu, k) / factorial(k));
+                dNB.push(comb(r + k - 1, k) * Math.pow(pNB, k) * Math.pow(1 - pNB, r));
+            }
+
+            const ctx = document.getElementById('chart-sim2').getContext('2d');
+            if (chartSim2) chartSim2.destroy();
+
+            chartSim2 = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Binomiale (sous-dispersée)', data: dBin, backgroundColor: 'rgba(79, 70, 229, 0.75)', borderRadius: 4 },
+                        { label: 'Poisson (équidispersée)', data: dPoi, backgroundColor: 'rgba(13, 148, 136, 0.75)', borderRadius: 4 },
+                        { label: 'Binom. Négative (surdispersée)', data: dNB, backgroundColor: 'rgba(245, 158, 11, 0.85)', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 200 },
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'P(N = k)' } },
+                        x: { title: { display: true, text: 'Nombre de sinistres k' } }
+                    }
+                }
+            });
+        }
+
+        function updateSim2Delaporte() {
+            const t = parseInt(document.getElementById('sim2-t').value, 10);
+            const s = parseInt(document.getElementById('sim2-s').value, 10);
+            const a = parseFloat(document.getElementById('sim2-a').value);
+            const b = parseFloat(document.getElementById('sim2-b').value);
+
+            document.getElementById('sim2-t-val').textContent = `${t} an${t > 1 ? 's' : ''}`;
+            document.getElementById('sim2-s-val').textContent = `${s} sinistre${s > 1 ? 's' : ''}`;
+            document.getElementById('sim2-a-val').textContent = a;
+            document.getElementById('sim2-b-val').textContent = b;
+
+            const It = (1 + s / a) / (1 + t / b);
+            const valEl = document.getElementById('sim2-it-val');
+            const descEl = document.getElementById('sim2-it-desc');
+
+            valEl.textContent = It.toFixed(3);
+            const diffPct = ((It - 1) * 100).toFixed(1);
+            if (It < 0.999) {
+                valEl.className = "text-3xl font-extrabold text-teal-400 font-mono my-1";
+                descEl.className = "text-xs text-teal-200 font-medium";
+                descEl.textContent = `Bonus de ${diffPct}% par rapport à la prime pure`;
+            } else if (It > 1.001) {
+                valEl.className = "text-3xl font-extrabold text-amber-400 font-mono my-1";
+                descEl.className = "text-xs text-amber-200 font-medium";
+                descEl.textContent = `Malus de +${diffPct}% par rapport à la prime pure`;
+            } else {
+                valEl.className = "text-3xl font-extrabold text-white font-mono my-1";
+                descEl.className = "text-xs text-slate-300 font-medium";
+                descEl.textContent = "Tarif neutre (égal à la prime pure)";
+            }
+        }
+
+        // --- SIMULATEUR 3 : PANJER VS NORMALE ---
+        function updateSim3() {
+            const lambda = parseInt(document.getElementById('sim3-lambda').value, 10);
+            document.getElementById('sim3-lambda-val').textContent = lambda;
+
+            // Cost distribution Y in {1,2,3,4}
+            const fY = [0, 0.50, 0.30, 0.15, 0.05];
+            const EY = 1 * 0.5 + 2 * 0.3 + 3 * 0.15 + 4 * 0.05; // 1.75
+            const EY2 = 1 * 0.5 + 4 * 0.3 + 9 * 0.15 + 16 * 0.05; // 3.85
+
+            const ES = lambda * EY;
+            const VarS = lambda * EY2;
+            const stdS = Math.sqrt(VarS);
+
+            document.getElementById('sim3-es').textContent = ES.toFixed(1);
+            document.getElementById('sim3-sig').textContent = stdS.toFixed(2);
+
+            // Panjer recursion up to maxN
+            const maxN = Math.ceil(ES + 4.5 * stdS);
+            const fS = new Array(maxN + 1).fill(0);
+            fS[0] = Math.exp(-lambda);
+            for (let n = 1; n <= maxN; n++) {
+                let sum = 0;
+                const kMax = Math.min(n, 4);
+                for (let k = 1; k <= kMax; k++) {
+                    sum += k * fY[k] * fS[n - k];
+                }
+                fS[n] = (lambda / n) * sum;
+            }
+
+            // Prepare chart arrays
+            const labels = [];
+            const normData = [];
+            for (let n = 0; n <= maxN; n++) {
+                labels.push(n);
+                normData.push(normalPDF(n, ES, stdS));
+            }
+
+            const ctx = document.getElementById('chart-sim3').getContext('2d');
+            if (chartSim3) chartSim3.destroy();
+
+            chartSim3 = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Approximation Normale',
+                            data: normData,
+                            borderColor: '#e11d48',
+                            borderWidth: 2.5,
+                            pointRadius: 0,
+                            tension: 0.3
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Loi exacte (Panjer)',
+                            data: fS,
+                            backgroundColor: 'rgba(13, 148, 136, 0.55)',
+                            borderColor: '#0d9488',
+                            borderWidth: 1,
+                            borderRadius: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 200 },
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'P(S = n)' } },
+                        x: { title: { display: true, text: 'Coût cumulé S' } }
+                    }
+                }
+            });
+
+            // Tail comparison table P(S > x)
+            const thresholds = [
+                Math.round(ES + 1 * stdS),
+                Math.round(ES + 2 * stdS),
+                Math.round(ES + 3 * stdS),
+                Math.round(ES + 4 * stdS)
+            ];
+
+            const tbody = document.getElementById('sim3-table-body');
+            tbody.innerHTML = thresholds.map(x => {
+                let cdfExact = 0;
+                for (let n = 0; n <= Math.min(x, maxN); n++) cdfExact += fS[n];
+                const pExact = Math.max(0, 1 - cdfExact);
+                const pNorm = 1 - normalCDF((x - ES) / stdS);
+                const ratio = pNorm > 1e-12 ? (pExact / pNorm).toFixed(1) + '×' : '>100×';
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-3 py-2 font-bold text-slate-800">${x}</td>
+                        <td class="px-3 py-2 text-teal-700 font-semibold">${pExact < 0.0001 ? pExact.toExponential(1) : (pExact * 100).toFixed(2) + '%'}</td>
+                        <td class="px-3 py-2 text-rose-600">${pNorm < 0.0001 ? pNorm.toExponential(1) : (pNorm * 100).toFixed(2) + '%'}</td>
+                        <td class="px-3 py-2 font-bold text-amber-700">${ratio}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // --- SIMULATEUR 4 : CRÉDIBILITÉ DE BÜHLMANN ---
+        function updateSim4() {
+            const t = parseInt(document.getElementById('sim4-t').value, 10);
+            const sig2 = parseFloat(document.getElementById('sim4-sig2').value);
+            const m2 = parseFloat(document.getElementById('sim4-m2').value);
+            const sbar = parseFloat(document.getElementById('sim4-sbar').value);
+            const m = parseFloat(document.getElementById('sim4-m').value);
+
+            document.getElementById('sim4-t-val').textContent = `${t} an${t > 1 ? 's' : ''}`;
+            document.getElementById('sim4-sig2-val').textContent = sig2;
+            document.getElementById('sim4-m2-val').textContent = m2;
+            document.getElementById('sim4-sbar-val').textContent = `${sbar} €`;
+            document.getElementById('sim4-m-val').textContent = `${m} €`;
+
+            const Z = (t * m2) / (sig2 + t * m2);
+            const prime = Z * sbar + (1 - Z) * m;
+
+            document.getElementById('sim4-z-val').textContent = (Z * 100).toFixed(1) + ' %';
+            document.getElementById('sim4-z-bar').style.width = (Z * 100).toFixed(1) + '%';
+            document.getElementById('sim4-prime-val').textContent = prime.toFixed(1) + ' €';
+            document.getElementById('sim4-prime-formula').textContent = `${Z.toFixed(2)} × ${sbar}€ + ${(1 - Z).toFixed(2)} × ${m}€`;
+
+            // Curve Z(t) for t = 0..30
+            const tLabels = [];
+            const zCurve = [];
+            const currentPoint = [];
+            for (let i = 0; i <= 30; i++) {
+                tLabels.push(i);
+                const val = (i * m2) / (sig2 + i * m2) * 100;
+                zCurve.push(val);
+                currentPoint.push(i === t ? val : null);
+            }
+
+            const ctx = document.getElementById('chart-sim4').getContext('2d');
+            if (chartSim4) chartSim4.destroy();
+
+            chartSim4 = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: tLabels,
+                    datasets: [
+                        {
+                            label: 'Point actuel',
+                            data: currentPoint,
+                            borderColor: '#f59e0b',
+                            backgroundColor: '#f59e0b',
+                            pointRadius: 7,
+                            showLine: false
+                        },
+                        {
+                            label: `Facteur Z(t) (Σ²/M² = ${(sig2 / m2).toFixed(1)})`,
+                            data: zCurve,
+                            borderColor: '#0d9488',
+                            backgroundColor: 'rgba(13, 148, 136, 0.12)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            pointRadius: 0,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 150 },
+                    scales: {
+                        y: { min: 0, max: 100, title: { display: true, text: 'Crédibilité Z (%)' } },
+                        x: { title: { display: true, text: "Années d'historique (t)" } }
+                    }
+                }
+            });
+        }
+
+        // Initialisation au chargement de la page
+        window.onload = function () {
+            selectChapter(0);
+        };
+    </script>
+<script>
+const $=id=>document.getElementById(id), tex=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+const oldTab=switchMainTab, on='border-teal-600 text-teal-700', off='border-transparent text-slate-500';
+switchMainTab=t=>{const extra=['plus','form','exo'];
+ if(!extra.includes(t)) oldTab(t); else ['parcours','labo'].forEach(k=>$('view-'+k).classList.add('hidden'));
+ ['parcours','labo',...extra].forEach(k=>{const b=$('tab-btn-'+k);on.split(' ').forEach(c=>b.classList.toggle(c,k===t));off.split(' ').forEach(c=>b.classList.toggle(c,k!==t))});
+ extra.forEach(k=>$('view-'+k).classList.toggle('hidden',k!==t)); if(t==='plus')all(); tex($('view-'+t));};
+const ch={};
+function plot(id,type,data,x,y,log){ch[id]?.destroy();const ax=t=>({type:log?'logarithmic':'linear',title:{display:true,text:t}});
+ ch[id]=new Chart($(id),{type:'scatter',data:{datasets:data.map(([label,p,c])=>({label,data:p,borderColor:c,backgroundColor:c,showLine:true,pointRadius:log?0:3}))},options:{maintainAspectRatio:false,animation:false,scales:{x:ax(x),y:ax(y)}}});}
+const v=id=>+$(id).value, out=(id,h)=>{$(id).innerHTML=h;tex($(id))}, f=(z,d=3)=>z.toFixed(d);
+function erfc(z){const t=1/(1+.5*Math.abs(z)),r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return z>=0?r:2-r}
+function lg(z){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-.000005395239384953];let y=z,s=1.000000000190015;c.forEach(q=>s+=q/++y);const t=z+5.5;return -t+(z+.5)*Math.log(t)+Math.log(2.5066282746310005*s/z)}
+function gsurv(k,x){ if(x<k+1){let term=1/k,s=term;for(let n=1;n<500;n++){term*=x/(k+n);s+=term}return Math.max(0,1-s*Math.exp(-x+k*Math.log(x)-lg(k)))}
+ let b=x+1-k,c=1e300,d=1/b,h=d;for(let i=1;i<300;i++){const a=-i*(i-k);b+=2;d=1/(a*d+b);c=b+a/c;h*=d*c}return h*Math.exp(-x+k*Math.log(x)-lg(k));}
+function tails(){const m=v('m'),c=v('cv'),k=1/c**2,th=m/k,S=Math.log(1+c*c),mu=Math.log(m)-S/2,al=1+Math.sqrt(1+1/c**2),a=m*(al-1)/al;
+ const F=[y=>gsurv(k,y/th),y=>.5*erfc((Math.log(y)-mu)/Math.sqrt(2*S)),y=>y<a?1:(a/y)**al];
+ const ys=Array.from({length:120},(_,j)=>m*.1*Math.pow(1000,j/119));
+ plot('cT',0,['Gamma','Lognormale','Pareto'].map((n,j)=>[n,ys.map(y=>({x:y,y:F[j](y)})).filter(p=>p.y>1e-12),['#0d9488','#d97706','#e11d48'][j]]),'y','P(Y>y)',true);
+ const p=F.map(g=>g(20*m).toExponential(1));
+ out('oT',String.raw`Même moyenne et variance : $a=${f(a,2)},\ \alpha=${f(al,2)}$ (Pareto $\mathcal{P}(a,\alpha)$). À $y=20\,\mathbb{E}[Y]$, $\overline F(y)$ vaut : Gamma ${p[0]}, lognormale ${p[1]}, Pareto ${p[2]}. Deux moments identiques ne disent donc pas le même risque extrême.`);}
+function fran(){const l=v('l'),m=v('mu'),k=v('k'),p=Math.exp(-k/m);
+ plot('cF',0,[['λ P(X ≥ κ)',Array.from({length:101},(_,j)=>({x:j*50,y:l*Math.exp(-j*50/m)})),'#0d9488'],['κ choisi',[{x:k,y:l*p}],'#e11d48']],'κ','Sinistres déclarés moyens');
+ out('oF',String.raw`$$\tilde N\sim\mathcal{P}(\lambda\,\mathbb{P}(X\ge\kappa))=\mathcal{P}(${f(l*p,2)}),\qquad \mathbb{P}(\tilde N=0)=${f(Math.exp(-l*p),4)}$$La franchise élimine ${f(100*(1-p),1)} % des déclarations.`);}
+function vie(){const toy=$('tb').value==='j',L=toy?[1000,900,750,500,200,0]:Array.from({length:101},(_,j)=>100-j),w=L.length-1;
+ $('x').max=w-1;$('n').max=w-v('x');const x=v('x'),n=Math.min(v('n'),w-x),d=1/(1+v('i')/100),P0=j=>L[x+j]/L[x];
+ const A=j=>{let s=0;for(let h=0;h<n-j;h++)s+=d**(h+1)*(L[x+j+h]-L[x+j+h+1])/L[x+j];return s},ad=j=>{let s=0;for(let h=0;h<n-j;h++)s+=d**h*L[x+j+h]/L[x+j];return s};
+ const P=A(0)/ad(0),pts=[];for(let j=0;j<=n;j++)if(L[x+j]>0)pts.push({x:j,y:A(j)-P*ad(j)});
+ let e=0;for(let h=1;x+h<=w;h++)e+=P0(h);let aw=0;for(let h=0;x+h<w;h++)aw+=d**h*P0(h);let Aw=0;for(let h=0;x+h<w;h++)Aw+=d**(h+1)*(L[x+h]-L[x+h+1])/L[x];
+ plot('cV',0,[['Provision ₖV (capital 1)',pts,'#0d9488']],'k','ₖV');
+ out('oV',String.raw`Viager : $e_x=${f(e)}$, $\ddot a_x=${f(aw)}$, $a_x=${f(aw-1)}$, $A_x=${f(Aw)}$, $q_x=${f(1-P0(1))}$.<br>Temporaire ${n} ans : $A=${f(A(0),4)}$, $\ddot a=${f(ad(0),4)}$, $P=A/\ddot a=${f(P,4)}$.
+ $$\underbrace{{}_kV=A_{x+k:\overline{n-k}|}-P\,\ddot a_{x+k:\overline{n-k}|}}_{\text{prospective}}$$La lecture rétrospective (primes encaissées moins sinistres, capitalisés) donne la même valeur.`);}
+function anti(){const H=v('h'),q=v('q')/100,tol=v('tol')/100,P=q*100+(1-q)*H,stay=P<=100*(1+tol);
+ let s=q;const pts=[];for(let t=0;t<=10;t++){const pr=(s*100+(1-q)*H)/(s+1-q);pts.push({x:t,y:pr});if(pr>100*(1+tol))s*=.5;}
+ plot('cA',0,[['Prime moyenne (hyp. : la moitié des bas risques part chaque période)',pts,'#e11d48']],'Période','Prime');
+ out('oA',`Prime mutualisée initiale : ${f(P,1)}. ${stay?'Les bas risques restent : le portefeuille est stable.':'La prime dépasse le seuil des bas risques : ils partent et la prime monte vers '+H+'.'}`);}
+function all(){document.querySelectorAll('#view-plus label').forEach(l=>{const i=l.querySelector('input');if(i)l.querySelector('b').textContent=i.value});tails();fran();vie();anti();}
+$('view-plus').addEventListener('input',all);
+const R=String.raw;
+const rows=[['Loi / notion','$\\mathbb{E}$','$\\text{Var}$','$\\gamma_1$','Génératrice'],
+['Binomiale $(n,p)$',R`$np$`,R`$np(1-p)$`,R`$\frac{1-2p}{\sqrt{np(1-p)}}$`,R`$(1-p+ps)^n$`],
+['Poisson $\\mathcal{P}(\\lambda)$',R`$\lambda$`,R`$\lambda$`,R`$\lambda^{-1/2}$`,R`$g_N(s)=e^{\lambda(s-1)}$`],
+['Binomiale négative $\\mathcal{NB}(r,p)$',R`$\frac{r(1-p)}{p}$`,R`$\frac{r(1-p)}{p^2}$`,R`$\frac{2-p}{\sqrt{r(1-p)}}$`,R`$\left(\frac{p}{1-(1-p)s}\right)^r$`],
+['Gamma $\\gamma(r,\\alpha)$',R`$r/\alpha$`,R`$r/\alpha^2$`,R`$2/\sqrt r$`,R`$L(\theta)=\left(\frac{\alpha}{\alpha-\theta}\right)^r$`],
+['Lognormale $(m,\\sigma^2)$',R`$e^{m+\sigma^2/2}$`,R`$(e^{\sigma^2}-1)e^{2m+\sigma^2}$`,R`$(e^{\sigma^2}+2)\sqrt{e^{\sigma^2}-1}$`,'$L(\\theta)=\\infty$ si $\\theta>0$'],
+['Pareto $\\mathcal{P}(a,\\alpha)$',R`$\frac{\alpha a}{\alpha-1}$`,R`$\frac{\alpha a^2}{(\alpha-1)^2(\alpha-2)}$`,R`$\frac{2(\alpha+1)}{\alpha-3}\sqrt{\frac{\alpha-2}{\alpha}}$`,'$L(\\theta)=\\infty$ si $\\theta>0$'],
+['Composée $PC(\\lambda,\\mathbb{P}_X)$',R`$\lambda\mathbb{E}[X]$`,R`$\lambda\mathbb{E}[X^2]$`,R`$\frac{\mathbb{E}[X^3]}{\sqrt\lambda\,\mathbb{E}[X^2]^{3/2}}$`,R`$g_N(L_X(\theta))$`]];
+const extra=[R`Crédibilité de Bühlmann : $Z=\frac{tM^2}{\Sigma^2+tM^2}$`,R`Assurance vie : $\ddot a_x=\sum_{k\ge0}v^k\,{}_kp_x$, $a_x=\ddot a_x-1$`,R`Capital décès : $A_x=\sum_{k\ge0}v^{k+1}\,{}_kp_x\,q_{x+k}$ ; prime annuelle $P=A_x/\ddot a_x$`,R`Provision prospective : $\,{}_kV=A_{x+k}-P\,\ddot a_{x+k}$`];
+$('fm').innerHTML=rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+extra.map(t=>`<tr><td colspan="5">${t}</td></tr>`).join('');
+$('fq').oninput=e=>[...$('fm').rows].forEach((r,i)=>r.hidden=i>0&&!r.dataset.t.includes(e.target.value.toLowerCase()));
+[...$('fm').rows].forEach(r=>r.dataset.t=r.textContent.toLowerCase());
+const ex=[['4.1',R`Lognormal : moyenne des $y_i$ = 2, moyenne des $y_i^2$ = 6. $\hat\sigma^2_M$ ?`,.405,R`$\hat\sigma^2=\ln(6/2^2)=\ln 1{,}5\approx0{,}405$, puis $\hat m=\ln2-\hat\sigma^2/2\approx0{,}490$.`],
+['4.2',R`Pareto : $\hat m=3$, $\hat\sigma^2=3$. $\hat\alpha_M$ ?`,3,R`$\sigma^2/m^2=\frac{1}{\alpha(\alpha-2)}=\frac13\Rightarrow\alpha=3$, puis $a=m(\alpha-1)/\alpha=2$.`],
+['5.1',R`$\hat m=0{,}5$, $\hat\sigma^2=1$, loi $\mathcal{NB}(r,p)$. $r$ ?`,.5,R`$p=m/\sigma^2=0{,}5$ ; $r=\frac{m^2}{\sigma^2-m}=0{,}5$.`],
+['6.1',R`$S\sim PC(5,\mathbb{P}_X)$, $P(X=1)=0{,}6$, $P(X=2)=0{,}4$. $\text{Var}(S)$ ?`,11,R`$\mathbb{E}[S]=5\times1{,}4=7$ ; $\text{Var}(S)=5(0{,}6+4\times0{,}4)=11$ ; $P(S=0)=e^{-5}\approx0{,}0067$.`],
+['6.2',R`$N\sim\mathcal{P}(12)$, dépassement de la franchise avec probabilité 0,25. $P(\tilde N=0)$ ?`,.0498,R`$\tilde N\sim\mathcal{P}(3)$, donc $P(\tilde N=0)=e^{-3}\approx0{,}0498$.`],
+['8.1',R`$\Sigma^2=400$, $M^2=100$. $Z$ pour $t=4$ ?`,.5,R`$Z=t/(t+4)$ : 0,2 ($t=1$), 0,5 ($t=4$), 0,8 ($t=16$).`],
+['8.2',R`Moyenne observée 50 sur 4 ans, moyenne collective 100, $\Sigma^2=400$, $M^2=100$. Prime ?`,75,R`$Z=0{,}5$ ; prime $=0{,}5\times50+0{,}5\times100=75$.`],
+['9.1',R`De Moivre, $\omega=100$, $x=60$. $\mathring e_{60}$ ?`,20,R`$\,{}_tp_{60}=1-t/40$, $\mu_{60}=1/40$, $\mathring e_{60}=\int_0^{40}(1-t/40)\,dt=20$.`],
+['9.2',R`Table jouet, $i=5\,\%$. Prime unique d’un capital décès de 1 sur 2 ans ?`,.2313,R`$\frac{0{,}1}{1{,}05}+\frac{0{,}15}{1{,}05^2}\approx0{,}2313$ ; et $\ddot a_{0:\overline2|}=1+\frac{0{,}9}{1{,}05}\approx1{,}857$.`]];
+$('view-exo').innerHTML=ex.map(([n,q,a,c],i)=>`<div class="card"><h2>Exercice ${n}</h2><p>${q}</p><input id="r${i}" class="border rounded p-1 mt-2" placeholder="Votre réponse"> <button class="text-teal-700 font-semibold" data-i="${i}">Vérifier</button> <span id="s${i}"></span><details class="mt-2"><summary>Correction</summary><p>${c}</p></details></div>`).join('');
+$('view-exo').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;const z=parseFloat($('r'+i).value.replace(',','.')),a=ex[i][2];$('s'+i).textContent=Math.abs(z-a)<=Math.max(.001,a*.01)?'Juste':'Pas encore, réessayez.'};
+window.addEventListener('load',()=>tex(document.body));
+</script>
+</body>
+</html>
